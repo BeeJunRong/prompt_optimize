@@ -1,0 +1,47 @@
+# ===============================
+# QRR System 依赖清单
+# 推荐 Python 3.10-3.12
+# ===============================
+
+# 说明：
+# 1) 这里使用“最小依赖 + 锁定版本”策略，避免 pip 在大范围版本组合上回溯，
+#    解决 resolution-too-deep 问题。
+# 2) Phase 1 仅需要 torch，本阶段不强依赖 torchvision/torchaudio，先移除可显著降低解析复杂度。
+# 3) 如需 CUDA 专用轮子，建议先按官方命令安装 torch，再执行本文件其余依赖安装。
+# 4) 本项目默认推荐使用 conda 环境 agent；不要把 .venv 与 agent 混用，否则很容易出现
+#    “终端显示已 activate agent，但实际执行的 python 仍来自 .venv” 的误判。
+# 5) pip install -r requirements.txt 初次安装时会下载 torch 大轮子（约 800MB），
+#    在网络较慢时看起来像“卡住”，但并不代表依赖冲突；若下载被中断，重新执行即可。
+# 6) 如果当前 agent 环境已经能正常 import torch/langchain/transformers/streamlit，通常无需重复全量安装。
+
+# ---- 深度学习基础 ----
+torch==2.4.1
+
+# ---- Qwen 推理相关 ----
+transformers==4.44.2
+accelerate==0.34.2
+bitsandbytes==0.43.3; platform_system == "Linux"
+safetensors==0.4.5
+sentencepiece==0.2.0
+einops==0.8.0
+
+# ---- LangChain 编排 ----
+# 说明：避免同时给出宽泛的 langchain/core/community 范围，
+# 改为一组相互兼容的固定版本，减少求解空间。
+langchain==0.2.16
+langchain-core==0.2.38
+langchain-community==0.2.16
+langchain-huggingface==0.0.3
+
+# ---- 向量数据库与嵌入 ----
+chromadb==0.5.11
+sentence-transformers==3.1.1
+
+# ---- 前端 ----
+streamlit==1.38.0
+
+# ---- 工具 ----
+pydantic==2.8.2
+python-dotenv==1.0.1
+numpy==1.26.4
+Pillow==10.4.0

@@ -1,0 +1,23 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# ---- 模型权重（体积过大，不入版本库；按 README 自行下载）----
+Qwen2.5-7B-Instruct/
+Qwen3-VL-8B-Instruct-4bit-GPTQ/
+*.safetensors
+*.gguf
+*.bin
+
+# ---- 本地运行产物 / 向量库 ----
+chroma_data/
+.tmp_chroma_smoke/
+outputs/
+*.log
+*.partial.json
+
+# ---- 系统与编辑器 ----
+.DS_Store
